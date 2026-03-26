@@ -1,0 +1,183 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "The primary identity of a creator.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Auth UID of the creator" },
+        "slug": { "type": "string", "description": "Unique URL slug" },
+        "fullName": { "type": "string" },
+        "headline": { "type": "string" },
+        "bio": { "type": "string" },
+        "profileImage": { "type": "string", "format": "uri" },
+        "coverImage": { "type": "string", "format": "uri" },
+        "location": { "type": "string" },
+        "languages": { "type": "array", "items": { "type": "string" } },
+        "categories": { "type": "array", "items": { "type": "string" } },
+        "verified": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "totalFollowers": { "type": "integer" },
+        "contactEmail": { "type": "string", "format": "email" },
+        "whatsappNumber": { "type": "string" },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "slug", "fullName", "status"]
+    },
+    "Content": {
+      "title": "Content",
+      "description": "Creator-generated content like reels, blogs, etc.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "title": { "type": "string" },
+        "type": { "type": "string", "enum": ["reel", "blog", "carousel"] },
+        "description": { "type": "string" },
+        "mediaUrl": { "type": "string", "format": "uri" },
+        "thumbnailUrl": { "type": "string", "format": "uri" },
+        "platform": { "type": "string" },
+        "externalUrl": { "type": "string", "format": "uri" },
+        "views": { "type": "integer" },
+        "likes": { "type": "integer" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] }
+      },
+      "required": ["uid", "title", "type", "status"]
+    },
+    "Link": {
+      "title": "Link",
+      "description": "Link-in-bio and CTA links.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "label": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "type": { "type": "string", "enum": ["collab", "social", "booking"] },
+        "icon": { "type": "string" },
+        "position": { "type": "integer" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["uid", "label", "url", "active"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Inbound enquiries from brands or users.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Target creator UID" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "message": { "type": "string" },
+        "source": { "type": "string", "enum": ["website", "whatsapp"] },
+        "status": { "type": "string", "enum": ["new", "contacted"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "message", "status"]
+    },
+    "NotableRole": {
+      "title": "NotableRole",
+      "description": "Major acting or creative roles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "title": { "type": "string" },
+        "roleName": { "type": "string" },
+        "platform": { "type": "string" },
+        "year": { "type": "integer" },
+        "description": { "type": "string" },
+        "posterUrl": { "type": "string", "format": "uri" },
+        "imdbLink": { "type": "string", "format": "uri" },
+        "featured": { "type": "boolean" },
+        "position": { "type": "integer" },
+        "status": { "type": "string", "enum": ["draft", "published"] }
+      },
+      "required": ["uid", "title", "status"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Awards, recognitions, and milestones.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "title": { "type": "string" },
+        "organization": { "type": "string" },
+        "year": { "type": "integer" },
+        "description": { "type": "string" },
+        "certificateUrl": { "type": "string", "format": "uri" },
+        "type": { "type": "string", "enum": ["award", "milestone"] },
+        "position": { "type": "integer" },
+        "status": { "type": "string", "enum": ["draft", "published"] }
+      },
+      "required": ["uid", "title", "status"]
+    },
+    "Collaboration": {
+      "title": "Collaboration",
+      "description": "Brand collaborations and campaign history.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "brandName": { "type": "string" },
+        "campaignName": { "type": "string" },
+        "deliverables": { "type": "string" },
+        "campaignDate": { "type": "string", "format": "date" },
+        "mediaUrl": { "type": "string", "format": "uri" },
+        "brandLogo": { "type": "string", "format": "uri" },
+        "testimonial": { "type": "string" },
+        "featured": { "type": "boolean" },
+        "position": { "type": "integer" },
+        "status": { "type": "string", "enum": ["draft", "published"] }
+      },
+      "required": ["uid", "brandName", "status"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Feedback from brands or collaborators.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "clientName": { "type": "string" },
+        "feedback": { "type": "string" },
+        "rating": { "type": "integer" },
+        "logoUrl": { "type": "string", "format": "uri" }
+      },
+      "required": ["uid", "clientName", "feedback"]
+    }
+  },
+  "firestore": {
+    "/profiles/{profileId}": {
+      "schema": "UserProfile",
+      "description": "Creator profiles"
+    },
+    "/content/{contentId}": {
+      "schema": "Content",
+      "description": "Content items"
+    },
+    "/links/{linkId}": {
+      "schema": "Link",
+      "description": "Link-in-bio links"
+    },
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Inbound enquiries"
+    },
+    "/notable_roles/{roleId}": {
+      "schema": "NotableRole",
+      "description": "Acting roles"
+    },
+    "/achievements/{achievementId}": {
+      "schema": "Achievement",
+      "description": "Awards and milestones"
+    },
+    "/collaborations/{collabId}": {
+      "schema": "Collaboration",
+      "description": "Brand collaborations"
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": "Testimonial",
+      "description": "Client testimonials"
+    }
+  }
+}

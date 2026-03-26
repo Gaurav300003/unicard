@@ -1,0 +1,102 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return isAuthenticated() && 
+        (request.auth.token.email.lower() == "pranavdorge@gmail.com" && request.auth.token.email_verified == true);
+    }
+    function isOwner(uid) {
+      return isAuthenticated() && (request.auth.uid == uid || isAdmin());
+    }
+    function isPublished() {
+      return resource.data.status == 'published' || isAdmin();
+    }
+    function isValidString(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+             request.resource.data[field].size() >= minLen &&
+             request.resource.data[field].size() <= maxLen;
+    }
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Profiles
+    match /profiles/{profileId} {
+      allow read: if isPublished() || isOwner(resource.data.uid);
+      allow create: if isAuthenticated() && request.resource.data.uid == request.auth.uid;
+      allow update: if isOwner(resource.data.uid) && request.resource.data.uid == resource.data.uid;
+      allow delete: if isOwner(resource.data.uid);
+    }
+
+    // Content
+    match /content/{contentId} {
+      allow read: if isPublished() || isOwner(resource.data.uid);
+      allow create: if isAuthenticated() && request.resource.data.uid == request.auth.uid;
+      allow update: if isOwner(resource.data.uid) && request.resource.data.uid == resource.data.uid;
+      allow delete: if isOwner(resource.data.uid);
+    }
+
+    // Links
+    match /links/{linkId} {
+      allow read: if resource.data.active == true || isOwner(resource.data.uid);
+      allow create: if isAuthenticated() && request.resource.data.uid == request.auth.uid;
+      allow update: if isOwner(resource.data.uid) && request.resource.data.uid == resource.data.uid;
+      allow delete: if isOwner(resource.data.uid);
+    }
+
+    // Leads
+    match /leads/{leadId} {
+      allow create: if true; // Public can submit leads
+      allow read: if isOwner(resource.data.uid); // Only target creator can read
+      allow update, delete: if isOwner(resource.data.uid);
+    }
+
+    // Notable Roles
+    match /notable_roles/{roleId} {
+      allow read: if isPublished() || isOwner(resource.data.uid);
+      allow create: if isAuthenticated() && request.resource.data.uid == request.auth.uid;
+      allow update: if isOwner(resource.data.uid) && request.resource.data.uid == resource.data.uid;
+      allow delete: if isOwner(resource.data.uid);
+    }
+
+    // Achievements
+    match /achievements/{achievementId} {
+      allow read: if isPublished() || isOwner(resource.data.uid);
+      allow create: if isAuthenticated() && request.resource.data.uid == request.auth.uid;
+      allow update: if isOwner(resource.data.uid) && request.resource.data.uid == resource.data.uid;
+      allow delete: if isOwner(resource.data.uid);
+    }
+
+    // Collaborations
+    match /collaborations/{collabId} {
+      allow read: if isPublished() || isOwner(resource.data.uid);
+      allow create: if isAuthenticated() && request.resource.data.uid == request.auth.uid;
+      allow update: if isOwner(resource.data.uid) && request.resource.data.uid == resource.data.uid;
+      allow delete: if isOwner(resource.data.uid);
+    }
+
+    // Testimonials
+    match /testimonials/{testimonialId} {
+      allow read: if true; // Testimonials are usually public
+      allow create: if isAuthenticated() && request.resource.data.uid == request.auth.uid;
+      allow update: if isOwner(resource.data.uid) && request.resource.data.uid == resource.data.uid;
+      allow delete: if isOwner(resource.data.uid);
+    }
+
+    // Users
+    match /users/{userId} {
+      allow read: if isAdmin() || (isAuthenticated() && request.auth.uid == userId);
+      allow write: if isAuthenticated() && request.auth.uid == userId;
+    }
+  }
+}
